@@ -316,5 +316,6 @@ export default {
   "Debug": "Debug",
   "Smooth motion:": "Vloeiende beweging:",
   "Slide timing:": "Wisseltijd:",
-  "Back to sources": "Terug naar bronnen"
+  "Back to sources": "Terug naar bronnen",
+  "Back ×2: back to slides": "Terug ×2: naar de bronnen"
 };

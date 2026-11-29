@@ -316,5 +316,6 @@ export default {
   "Debug": "Hata ayıklama",
   "Smooth motion:": "Akıcı hareket:",
   "Slide timing:": "Geçiş süresi:",
-  "Back to sources": "Kaynaklara dön"
+  "Back to sources": "Kaynaklara dön",
+  "Back ×2: back to slides": "Geri ×2: kaynaklara"
 };

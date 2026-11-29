@@ -316,5 +316,6 @@ export default {
   "Debug": "Felsökning",
   "Smooth motion:": "Mjuk rörelse:",
   "Slide timing:": "Växlingstid:",
-  "Back to sources": "Tillbaka till källor"
+  "Back to sources": "Tillbaka till källor",
+  "Back ×2: back to slides": "Bakåt ×2: till källorna"
 };

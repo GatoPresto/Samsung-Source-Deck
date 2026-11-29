@@ -316,5 +316,6 @@ export default {
   "Debug": "Depuración",
   "Smooth motion:": "Movimiento suave:",
   "Slide timing:": "Tiempo de cambio:",
-  "Back to sources": "Volver a las fuentes"
+  "Back to sources": "Volver a las fuentes",
+  "Back ×2: back to slides": "Atrás ×2: a las fuentes"
 };

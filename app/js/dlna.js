@@ -7,6 +7,7 @@ import { populate } from "./render.js";
 import { open } from "./playback.js";
 import { syncRing } from "./glass.js";
 import { t } from "./i18n.js";
+import { doubleBack, guardBack } from "./backkeys.js";
 
 const text = (node, tag) => node.getElementsByTagName(tag)[0]?.textContent || "";
 
@@ -132,6 +133,7 @@ export const soapBrowse = (control, objectId, mode) => soap(control, objectId, m
 
 async function loadFolder(id, title) {
   byId("bpath").textContent = browser.server.name + " › " + title;
+  byId("bhint").textContent = t("↑↓ choose · OK open/play · Back up") + (browser.stack.length ? " · " + t("Back ×2: back to slides") : "");
   byId("blist").textContent = t("Loading…");
   let items;
   try { items = await soap(browser.server.dlna, id); }
@@ -158,12 +160,14 @@ export function openBrowser(server) {
 }
 
 function closeBrowser() {
+  guardBack();
   browser.server = null;
   byId("browser").hidden = true;
   focusSel();
 }
 
 export function browserKey(event) {
+  if (doubleBack(event)) { event.preventDefault(); closeBrowser(); return; }   // two quick Backs: from any folder depth straight to the Home Screen
   const buttons = [...byId("blist").querySelectorAll("button")];
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();

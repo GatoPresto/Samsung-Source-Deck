@@ -316,5 +316,6 @@ export default {
   "Debug": "Ladění",
   "Smooth motion:": "Plynulý pohyb:",
   "Slide timing:": "Časování snímků:",
-  "Back to sources": "Zpět na zdroje"
+  "Back to sources": "Zpět na zdroje",
+  "Back ×2: back to slides": "Zpět ×2: na slidy"
 };

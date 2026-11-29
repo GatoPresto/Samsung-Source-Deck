@@ -13,6 +13,7 @@ import { bgPut, bgGet, bgAll, bgSetStar } from "./bgstore.js";
 import { bgPrefs, DIM_LEVELS, assignBackground, removeBackground, currentKey, resetBackground, gc } from "./background.js";
 import * as src from "./bgsources.js";
 import { t } from "./i18n.js";
+import { doubleBack, guardBack } from "./backkeys.js";
 
 export const bg = {open: false};
 const ui = {view: "menu", cur: 0, gcur: 0, card: null, rows: [], items: [], title: "", stack: [], busy: 0, starred: new Set(), sheet: null, thumbUrls: [], isStarredView: false};
@@ -43,7 +44,7 @@ function draw() {
   byId("bgList").hidden = !menu;
   byId("bgGrid").hidden = menu;
   byId("bgTitle").textContent = menu ? t("Change background") + " · " + ui.card.name : ui.title;
-  byId("bgHint").textContent = t(menu || ui.sheet ? "↑↓ choose · OK select · Back close" : "↑↓←→ choose · OK picture options / open folder · Back return");
+  byId("bgHint").textContent = t(menu || ui.sheet ? "↑↓ choose · OK select · Back close" : "↑↓←→ choose · OK picture options / open folder · Back return") + (menu ? "" : " · " + t("Back ×2: back to slides"));
   if (menu) {
     byId("bgGrid").textContent = "";
     const list = byId("bgList");
@@ -87,6 +88,7 @@ export function openBgPicker() {
 }
 
 function close() {
+  guardBack();
   ui.busy++;
   ui.sheet = null;
   revokeThumbs();
@@ -273,6 +275,7 @@ function activate() { if (ui.view === "menu") activateMenu(); else activateGrid(
 
 export function bgKey(event) {
   const key = event.key;
+  if (doubleBack(event)) { event.preventDefault(); close(); return; }   // two quick Backs: from any folder depth straight to the Home Screen
   if (ui.sheet) {   // the picture sheet has the keys while it is open
     event.preventDefault();
     if (event.keyCode === 10009 || key === "Escape") { ui.sheet = null; draw(); }

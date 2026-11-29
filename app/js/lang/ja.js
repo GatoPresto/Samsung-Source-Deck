@@ -316,5 +316,6 @@ export default {
   "Debug": "デバッグ",
   "Smooth motion:": "スムーズな動き：",
   "Slide timing:": "切り替え時間：",
-  "Back to sources": "ソースに戻る"
+  "Back to sources": "ソースに戻る",
+  "Back ×2: back to slides": "戻る×2: ソース一覧へ"
 };

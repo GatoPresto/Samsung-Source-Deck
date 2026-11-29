@@ -49,6 +49,7 @@ build/                    generated .wgt packages (git-ignored)
 | `inputs.js` | `refresh()` (VIDEOSOURCE, busy spinner) |
 | `apps.js` | curated `APPS` catalogue + `detectApps()` (also every other launchable app as a generic card, flagged `system` for Samsung internals) |
 | `playback.js` | `open`, `stop`, `peekBack` (HDMI full switch, AVPlay streams, app launch) |
+| `backkeys.js` | double Back (two Backs within 0.4 s) for the file explorers, and the guard that keeps a quick second Back from exiting the app |
 | `dlna.js` | subnet scan, `scanStatus`, media browser (SOAP), `playNative` |
 | `picker.js` | theme picker: two lists (themes, and the highlighted theme's accent colours); `accentOf()` in themes.js resolves the accent, `applyAccent()` in render.js sets the CSS variables |
 | `arrange.js` | Arrange screen: Arrange list (reorder, hide/show, remove) and Source list (add; all TV apps) |

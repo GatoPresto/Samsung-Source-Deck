@@ -316,5 +316,6 @@ export default {
   "Debug": "调试",
   "Smooth motion:": "平滑动画：",
   "Slide timing:": "切换耗时：",
-  "Back to sources": "返回信号源"
+  "Back to sources": "返回信号源",
+  "Back ×2: back to slides": "返回×2：回到信号源"
 };

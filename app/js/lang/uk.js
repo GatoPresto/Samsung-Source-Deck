@@ -316,5 +316,6 @@ export default {
   "Debug": "Налагодження",
   "Smooth motion:": "Плавний рух:",
   "Slide timing:": "Час перемикання:",
-  "Back to sources": "Назад до джерел"
+  "Back to sources": "Назад до джерел",
+  "Back ×2: back to slides": "Назад ×2: до слайдів"
 };

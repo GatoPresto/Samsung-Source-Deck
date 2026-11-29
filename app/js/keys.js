@@ -12,6 +12,7 @@ import { musicShown, musicEnter, musicOpenFull, musicMediaKey } from "./music.js
 import { prompt, promptKey } from "./textprompt.js";
 import { bg, bgKey } from "./bgpicker.js";
 import { settings, settingsKey } from "./settings.js";
+import { backGuarded } from "./backkeys.js";
 import { widgetEdit, widgetKey } from "./widgetedit.js";
 import { enterWidgets, widgetFocusKey } from "./widgets.js";
 
@@ -32,7 +33,7 @@ export function initKeys() {
     if (isBack && yt.inFeed) { event.preventDefault(); yt.inFeed = false; yt.row = "vids"; drawCursor(); return; }
     if (isBack) {
       if (state.active) { event.preventDefault(); stop(); }
-      else if (tv) tv.application.getCurrentApplication().exit();
+      else if (tv && !backGuarded()) tv.application.getCurrentApplication().exit();   // not right after an explorer closed (a quick second Back)
       return;
     }
     if (state.active) return;

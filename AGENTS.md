@@ -4,11 +4,12 @@ Source Deck is a Tizen web app for a Samsung TV (2023 S95C, model QE77S95CAUXUA,
 "deck" of thumbnails for every video source: Live TV, each HDMI port, network streams and DLNA/UPnP media
 servers. Left/Right choose a source, OK opens it. The whole screen restyles per source (PlayStation, Switch, Xbox...).
 
-**Read the files in `.agents/` before changing anything.** They hold the structure, the decisions already made
+**Read the files in `.agents/` before changing anything, and use the terms of `.agents/glossary.md` when talking about the UI.** They hold the structure, the decisions already made
 (and why) and the TV quirks we hit. Update them in the same change whenever you alter behaviour.
 
 | File | Contents |
 |---|---|
+| `.agents/glossary.md` | **Names of the app's parts** (Home Screen, Slide, Thumbnail, Home Slide, Inputs, Apps, Drawer…). Use these terms in every request, answer and code comment |
 | `.agents/architecture.md` | Files, data flow, state, key functions of `app/` |
 | `.agents/features.md` | What each feature does and how the user drives it |
 | `.agents/themes.md` | Theme system and how to add a theme |
