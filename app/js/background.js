@@ -10,10 +10,14 @@ export const DIM_LEVELS = [{label: T("None"), value: 0}, {label: T("Light"), val
 const DEFAULT_DIM = 2;   // Medium
 
 export function bgPrefs() {
-  if (!prefs.bg) prefs.bg = {map: {}, all: null, dim: DEFAULT_DIM, scope: "source", dv: 2};
+  if (!prefs.bg) prefs.bg = {map: {}, all: null, dim: DEFAULT_DIM, dimMap: {}, scope: "source", dv: 2};
+  if (!prefs.bg.dimMap) prefs.bg.dimMap = {};   // dimming per slide; b.dim is the level of every slide that has no own one
   if (prefs.bg.dv !== 2) { prefs.bg.dim = Math.min((prefs.bg.dim || 0) + 1, DIM_LEVELS.length - 1); prefs.bg.dv = 2; }   // "None" was added in front
   return prefs.bg;
 }
+
+/** The dimming level (index in DIM_LEVELS) of a slide: its own, else the default level. */
+export const dimOf = card => { const b = bgPrefs(); return (card && b.dimMap[card.id]) ?? b.dim; };
 
 /** The picture key in effect for a source: its own, else the "all sources" one, else none. */
 export const keyFor = card => { const b = prefs.bg; return b ? (card && b.map[card.id]) || b.all || null : null; };
@@ -58,8 +62,7 @@ export function prefetchBackgrounds(cards, index) {
 
 /** Called by render(): show the picture that belongs to the selected source (cheap when nothing changes). */
 export async function applyBackground(card) {
-  const b = prefs.bg && bgPrefs();
-  const dim = DIM_LEVELS[b ? b.dim : DEFAULT_DIM]?.value ?? 0.45;
+  const dim = DIM_LEVELS[prefs.bg ? dimOf(card) : DEFAULT_DIM]?.value ?? 0.45;
   if (deck.style.getPropertyValue("--bg-dim") !== String(dim)) deck.style.setProperty("--bg-dim", String(dim));
   const key = keyFor(card);
   if (key === shown) return;
@@ -89,7 +92,7 @@ export function assignBackground(scope, cardId, key) {
 
 export function removeBackground(scope, cardId) {
   const b = bgPrefs();
-  if (scope === "all") { b.all = null; b.map = {}; } else delete b.map[cardId];
+  if (scope === "all") { b.all = null; b.map = {}; b.dimMap = {}; } else { delete b.map[cardId]; delete b.dimMap[cardId]; }
   savePrefs();
   resetBackground();
   return gc();

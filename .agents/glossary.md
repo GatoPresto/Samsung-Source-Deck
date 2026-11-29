@@ -49,7 +49,7 @@ A **Source** is anything the user can switch to or open. Each Source has one Sli
 | **Background** | A picture behind a Slide, chosen by the user (Unsplash, Wallhaven, router, USB). Applies to **This source only** or **All sources**. Not the Theme's own artwork. | `background.js` |
 | **Background Picker** | The **Drawer** opened by **Change background**: a menu and a **Picture Grid**. | `#bgView`, `bgpicker.js` |
 | **Picture Grid** | The grid of pictures or folders inside the Background Picker. | `#bgGrid` |
-| **Dimming** | How much the Background is darkened so text stays readable (None / Light / Medium / Strong). | `DIM_LEVELS` |
+| **Dimming** | How much the Background is darkened so text stays readable (None / Light / Medium / Strong). Set separately for each Slide, whatever the Apply-to choice. | `DIM_LEVELS` |
 | **Starred Backgrounds** | Pictures the user kept; they stay stored even when no Slide uses them. | `bgstore.js` |
 | **Theme Font** | The font a Theme gives its text. | `--title-font` |
 | **App Font** | The font chosen in Settings > Appearance > Font for all text of the app. | `prefs.font` |

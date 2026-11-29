@@ -10,7 +10,7 @@ import { syncRing } from "./glass.js";
 import { openPrompt } from "./textprompt.js";
 import { toBackgroundJpeg, toThumbJpeg } from "./imageutil.js";
 import { bgPut, bgGet, bgAll, bgSetStar } from "./bgstore.js";
-import { bgPrefs, DIM_LEVELS, assignBackground, removeBackground, currentKey, resetBackground, gc } from "./background.js";
+import { bgPrefs, dimOf, DIM_LEVELS, assignBackground, removeBackground, currentKey, resetBackground, gc } from "./background.js";
 import * as src from "./bgsources.js";
 import { t } from "./i18n.js";
 import { doubleBack, guardBack } from "./backkeys.js";
@@ -30,7 +30,7 @@ function menuRows() {
     {id: "usb", label: t("Pictures from a USB drive") + (src.usbSupported() ? "" : "  ·  " + t("not available"))},
     {id: "starred", label: "★  " + t("Starred backgrounds · {n}", {n: ui.starred.size})},
     {id: "scope", label: t("Apply to:") + "  " + (b.scope === "all" ? t("All sources") : t("This source only ({name})", {name: card.name}))},
-    {id: "dim", label: t("Dimming:") + "  " + t(DIM_LEVELS[b.dim].label)},
+    {id: "dim", label: t("Dimming:") + "  " + t(DIM_LEVELS[dimOf(card)].label)},
   ];
   const current = currentKey(card);
   if (current) rows.push({id: "starcur", label: ui.starred.has(current) ? "★  " + t("Remove the star from this background") : "☆  " + t("Star this background")});
@@ -158,7 +158,7 @@ async function activateMenu() {
     } else savePrefs();
     setStatus(!key ? "" : b.scope === "all" ? t("This picture now shows on all sources.") : t("This picture now shows on this source only."));
     draw();
-  } else if (row.id === "dim") { b.dim = (b.dim + 1) % DIM_LEVELS.length; savePrefs(); resetBackground(); render(); draw(); }
+  } else if (row.id === "dim") { b.dimMap[ui.card.id] = (dimOf(ui.card) + 1) % DIM_LEVELS.length; savePrefs(); resetBackground(); render(); draw(); }
   else if (row.id === "remove") { await removeBackground(b.scope, ui.card.id); render(); close(); }
 }
 
